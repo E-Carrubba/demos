@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LR Concrete | Des Moines, IA</title>
+  <meta name="description" content="Residential &amp; Commercial Concrete Contractor in Des Moines, IA — Call (515) 414-5863 for a free estimate." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #27272A;
+      --primary-dark: #18181B;
+      --accent: #D97706;
+      --accent-soft: #FEF3C7;
+      --bg: #F8FAFC;
+      --text: #0F172A;
+      --muted: #475569;
+      --border: #E2E8F0;
+      --white: #FFFFFF;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 68px; }
+    .brand { font-weight: 800; font-size: 1rem; color: var(--primary); letter-spacing: -0.02em; }
+    .brand small { display: block; font-weight: 500; font-size: 0.72rem; color: var(--muted); }
+    .nav { display: none; gap: 24px; font-weight: 600; font-size: 0.92rem; color: var(--muted); }
+    .nav a:hover { color: var(--primary); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 18px; border-radius: 10px; font-weight: 700; font-size: 0.9rem; white-space: nowrap;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.95; }
+    .btn-primary { background: var(--primary); color: var(--white); }
+    .btn-accent { background: var(--accent); color: var(--white); }
+    .btn-outline { border: 1.5px solid rgba(255,255,255,0.45); color: var(--white); }
+    .hero { background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%); color: var(--white); padding: 64px 0 56px; }
+    .hero-badge {
+      display: inline-block; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.22);
+      padding: 6px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; margin-bottom: 18px;
+    }
+    .hero h1 { font-size: clamp(1.85rem, 4.2vw, 2.9rem); line-height: 1.15; letter-spacing: -0.025em; max-width: 780px; margin-bottom: 16px; }
+    .hero p { font-size: 1.04rem; color: rgba(255,255,255,0.88); max-width: 650px; margin-bottom: 26px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 30px; }
+    .trust-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 12px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,0.16); }
+    .trust-item { background: rgba(255,255,255,0.08); border-radius: 10px; padding: 12px 14px; font-size: 0.86rem; font-weight: 600; }
+    .section { padding: 60px 0; }
+    .section-alt { background: var(--white); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .section-head { max-width: 640px; margin-bottom: 30px; }
+    .eyebrow { display: inline-block; font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 8px; }
+    .section-head h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); letter-spacing: -0.02em; margin-bottom: 10px; color: var(--primary); }
+    .section-head p { color: var(--muted); }
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    .card { background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 24px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04); }
+    .card h3 { font-size: 1.08rem; color: var(--primary); margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+    .about-box { background: var(--white); border: 1px solid var(--border); border-radius: 16px; padding: 30px; display: grid; grid-template-columns: 1fr; gap: 24px; }
+    .about-box p { color: var(--muted); font-size: 1rem; }
+    .review-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    .review-card { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 24px; }
+    .stars { color: #F59E0B; font-size: 1.05rem; letter-spacing: 2px; margin-bottom: 10px; }
+    .quote { font-size: 0.96rem; color: var(--text); margin-bottom: 14px; }
+    .reviewer { font-size: 0.86rem; font-weight: 700; color: var(--primary); }
+    .reviewer span { font-weight: 500; color: var(--muted); }
+    .rating-banner { background: var(--bg); border: 1px solid var(--border); border-radius: 16px; padding: 30px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
+    .rating-banner h2 { color: var(--primary); margin-bottom: 6px; font-size: 1.5rem; }
+    .rating-banner p { color: var(--muted); max-width: 560px; }
+    .contact-box { background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%); color: var(--white); border-radius: 18px; padding: 34px 26px; display: grid; grid-template-columns: 1fr; gap: 24px; }
+    .contact-box h2 { font-size: 1.7rem; margin-bottom: 10px; }
+    .contact-box p { color: rgba(255,255,255,0.86); }
+    .contact-details { display: flex; flex-direction: column; gap: 10px; font-size: 0.96rem; }
+    .contact-details a { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+    .contact-details .btn { text-decoration: none; align-self: flex-start; margin-top: 6px; }
+    .site-footer { background: var(--primary-dark); color: rgba(255,255,255,0.75); padding: 28px 0; font-size: 0.84rem; }
+    .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .demo-note { color: rgba(255,255,255,0.9); font-weight: 600; }
+    @media (min-width: 768px) {
+      .nav { display: flex; }
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .review-grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+      .about-box { grid-template-columns: 1.3fr 1fr; align-items: center; }
+      .contact-box { grid-template-columns: 1.2fr 1fr; align-items: center; padding: 44px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        LR Concrete
+        <small>Concrete · Des Moines, IA</small>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="tel:+15154145863" class="btn btn-primary">(515) 414-5863</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-badge">★ 5.0 Google Rating (28 Reviews) · Des Moines, IA</div>
+        <h1>Residential &amp; Commercial Concrete Contractor in Des Moines, IA</h1>
+        <p>Rated 5.0 stars across 28 Google reviews. Durable driveways, patios, sidewalks, and flatwork poured to handle Iowa freeze-thaw seasons.</p>
+        <div class="hero-actions">
+          <a href="tel:+15154145863" class="btn btn-accent">Call (515) 414-5863</a>
+          <a href="#contact" class="btn btn-outline">Request a Free Estimate</a>
+        </div>
+        <div class="trust-strip">
+          <div class="trust-item">✓ 5.0★ Rated (28 Google Reviews)</div>
+          <div class="trust-item">✓ Residential &amp; Commercial Concrete</div>
+          <div class="trust-item">✓ Built for Iowa Weather</div>
+          <div class="trust-item">✓ Free Estimates</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">What We Do</span>
+          <h2>Concrete Services</h2>
+          <p>Straightforward service and dependable results for homeowners and properties in Des Moines, IA.</p>
+        </div>
+        <div class="grid-2">
+          
+          <div class="card">
+            <h3>Concrete Driveways</h3>
+            <p>Reinforced driveway pours and tear-out replacements built to resist cracking and heaving.</p>
+          </div>
+          <div class="card">
+            <h3>Patios &amp; Outdoor Slabs</h3>
+            <p>Smooth, broom-finished, or custom-edged backyard patios and garage pads.</p>
+          </div>
+          <div class="card">
+            <h3>Sidewalks &amp; Steps</h3>
+            <p>Level, safe walkways, front stoops, and approach repairs for homes and businesses.</p>
+          </div>
+          <div class="card">
+            <h3>Commercial Flatwork</h3>
+            <p>Dependable scheduling and clean concrete finishes for local commercial properties.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="about">
+      <div class="container">
+        <div class="about-box">
+          <div>
+            <span class="eyebrow">Why Choose Us</span>
+            <h2 style="color:var(--primary);font-size:1.7rem;margin-bottom:12px;">About LR Concrete</h2>
+            <p>LR Concrete provides dependable residential and commercial concrete work across Des Moines and Central Iowa. From clean driveway replacements and backyard patios to sidewalks and slabs, we focus on solid prep, crisp finishing, and lasting durability.</p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            
+            <div style="background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:16px;">
+              <strong style="color:var(--primary);display:block;margin-bottom:4px;">5.0-Star Local Track Record</strong>
+              <span style="color:var(--muted);font-size:0.9rem;">28 five-star Google reviews from Des Moines homeowners and businesses.</span>
+            </div>
+            <div style="background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:16px;">
+              <strong style="color:var(--primary);display:block;margin-bottom:4px;">Solid Base &amp; Finishing</strong>
+              <span style="color:var(--muted);font-size:0.9rem;">Proper grading, reinforcement, and clean joints built for Midwest winters.</span>
+            </div>
+            <div style="background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:16px;">
+              <strong style="color:var(--primary);display:block;margin-bottom:4px;">Straightforward Estimates</strong>
+              <span style="color:var(--muted);font-size:0.9rem;">Call (515) 414-5863 directly for an honest quote on your concrete project.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="section section-alt" id="reviews">
+      <div class="container">
+        <div class="rating-banner">
+          <div>
+            <div class="stars" aria-label="5.0 out of 5 stars">★★★★★</div>
+            <h2>5.0 Stars from 28 Google Reviews</h2>
+            <p>Homeowners across Des Moines, IA count on LR Concrete for reliable local concrete.</p>
+          </div>
+          <a href="tel:+15154145863" class="btn btn-accent">Call (515) 414-5863</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <div>
+            <h2>Ready to Get Started?</h2>
+            <p>Call or email LR Concrete today for a straightforward estimate and dependable local service in Des Moines, IA.</p>
+          </div>
+          <div class="contact-details">
+            <div>Phone: <a href="tel:+15154145863">(515) 414-5863</a></div>
+            <div>Email: <a href="mailto:lrconcrete9@gmail.com">lrconcrete9@gmail.com</a></div>
+            <div>Area: 1338 21st St, Des Moines, IA 50311</div>
+            <div>Hours: Mon–Fri: 10:00 AM – 3:30 PM · Sat–Sun: Closed</div>
+            <a href="tel:+15154145863" class="btn btn-accent">Call Now</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>LR Concrete · Des Moines, IA</div>
+      <div class="demo-note">Demo prepared by EC Digital Studio — not the official site of LR Concrete</div>
+    </div>
+  </footer>
+</body>
+</html>
