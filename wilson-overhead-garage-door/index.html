@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wilson Overhead Garage Door &amp; Services, LLC | Garage Doors in Ballston Spa, NY</title>
+  <meta name="description" content="Ranked #1 in Ballston Spa with 148 five-star-caliber Google reviews. Led by Nick Wilson, Wilson Overhead Garage Door &amp; Services, LLC delivers prompt, honest repairs and installations 7 days a week." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0F2744;
+      --primary-dark: #091A2E;
+      --accent: #2563EB;
+      --accent-soft: #DBEAFE;
+      --bg: #F8FAFC;
+      --text: #0F172A;
+      --muted: #475569;
+      --border: #E2E8F0;
+      --white: #FFFFFF;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; min-height: 68px;
+    }
+    .brand { font-weight: 800; font-size: 1.05rem; color: var(--primary); letter-spacing: -0.02em; }
+    .brand small { display: block; font-weight: 500; font-size: 0.72rem; color: var(--muted); }
+    .nav { display: none; gap: 24px; font-weight: 600; font-size: 0.92rem; color: var(--muted); }
+    .nav a:hover { color: var(--primary); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      font-weight: 700; font-size: 0.92rem; border-radius: 10px;
+      padding: 11px 18px; transition: transform 0.15s ease, opacity 0.15s ease, box-shadow 0.15s ease;
+      cursor: pointer; border: none;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-accent { background: var(--accent); color: var(--white); box-shadow: 0 4px 14px rgba(0,0,0,0.14); }
+    .btn-outline-light { background: rgba(255,255,255,0.12); color: var(--white); border: 1px solid rgba(255,255,255,0.3); }
+    .btn-outline-light:hover { background: rgba(255,255,255,0.2); }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #091A2E 0%, #0F2744 55%, #164E63 100%);
+      color: var(--white);
+      padding: 64px 0 72px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 85% 20%, rgba(255,255,255,0.10), transparent 45%);
+      pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 760px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.22);
+      padding: 6px 14px; border-radius: 999px;
+      font-size: 0.82rem; font-weight: 600; margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(1.95rem, 4.5vw, 3.1rem);
+      line-height: 1.14; letter-spacing: -0.03em;
+      font-weight: 800; margin-bottom: 18px;
+    }
+    .hero p {
+      font-size: 1.08rem; color: rgba(255,255,255,0.88);
+      max-width: 640px; margin-bottom: 28px;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .cta-row .btn { padding: 14px 22px; font-size: 0.98rem; }
+
+    /* Trust Strip */
+    .trust-strip {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 24px 0;
+    }
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
+    }
+    .stat { text-align: left; padding: 6px 0; }
+    .stat-val { font-weight: 800; font-size: 1.05rem; color: var(--primary); }
+    .stat-lbl { font-size: 0.8rem; color: var(--muted); font-weight: 500; }
+
+    /* Sections */
+    .section { padding: 64px 0; }
+    .section.alt { background: var(--white); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .eyebrow {
+      display: inline-block; font-size: 0.78rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--accent); margin-bottom: 8px;
+    }
+    h2 {
+      font-size: clamp(1.55rem, 3vw, 2.2rem);
+      line-height: 1.2; letter-spacing: -0.025em;
+      color: var(--primary); margin-bottom: 14px; font-weight: 800;
+    }
+    .lead { color: var(--muted); font-size: 1.02rem; max-width: 680px; margin-bottom: 32px; }
+
+    /* Grids & Cards */
+    .grid-3, .grid-2, .grid-1 { display: grid; gap: 20px; grid-template-columns: 1fr; }
+    .card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 14px; padding: 24px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .card-icon {
+      width: 42px; height: 42px; border-radius: 10px;
+      background: var(--accent-soft); color: var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 14px;
+    }
+    .card h3 { font-size: 1.06rem; font-weight: 700; margin-bottom: 8px; color: var(--primary); }
+    .card p { font-size: 0.94rem; color: var(--muted); }
+    .award-badge {
+      display: inline-block; font-size: 0.75rem; font-weight: 700;
+      background: var(--accent-soft); color: var(--accent);
+      padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
+    }
+
+    /* About & Service Area */
+    .two-col { display: grid; gap: 28px; grid-template-columns: 1fr; align-items: start; }
+    .about-copy p { color: var(--muted); margin-bottom: 14px; font-size: 1rem; }
+    .area-box {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 14px; padding: 24px;
+    }
+    .area-box h3 { font-size: 1.05rem; color: var(--primary); margin-bottom: 12px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .tag {
+      background: var(--white); border: 1px solid var(--border);
+      padding: 5px 12px; border-radius: 999px; font-size: 0.84rem; font-weight: 600; color: var(--text);
+    }
+    .hours-line { font-size: 0.92rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 14px; }
+    .hours-line strong { color: var(--primary); }
+
+    /* Reviews */
+    .review-card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 14px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .stars { color: #F59E0B; font-size: 1.05rem; letter-spacing: 2px; margin-bottom: 10px; }
+    .quote { font-size: 0.95rem; color: var(--text); margin-bottom: 14px; }
+    .reviewer { font-size: 0.85rem; font-weight: 700; color: var(--primary); }
+    .reviewer span { font-weight: 500; color: var(--muted); }
+    .reputation-banner {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 16px; padding: 28px;
+      display: flex; flex-direction: column; gap: 20px; align-items: flex-start; justify-content: space-between;
+    }
+    .rating-pill {
+      background: var(--accent-soft); border-radius: 14px; padding: 16px 24px; text-align: center; min-width: 180px;
+    }
+    .rating-big { font-size: 1.9rem; font-weight: 800; color: var(--primary); line-height: 1.1; }
+    .rating-sub { font-size: 0.84rem; font-weight: 600; color: var(--muted); margin-top: 4px; }
+
+    /* Contact CTA */
+    .contact-box {
+      background: var(--primary); color: var(--white);
+      border-radius: 18px; padding: 36px 24px;
+      display: grid; gap: 24px; grid-template-columns: 1fr;
+    }
+    .contact-box h2 { color: var(--white); margin-bottom: 10px; }
+    .contact-box p { color: rgba(255,255,255,0.85); }
+    .contact-details { display: flex; flex-direction: column; gap: 10px; font-size: 0.96rem; }
+    .contact-details a { color: var(--white); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+    /* Footer */
+    .site-footer {
+      padding: 28px 0 36px; text-align: center;
+      font-size: 0.84rem; color: var(--muted);
+    }
+    .demo-disclaimer {
+      margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border);
+      font-size: 0.8rem; color: #64748B;
+    }
+
+    @media (min-width: 720px) {
+      .nav { display: flex; }
+      .stats-grid { grid-template-columns: repeat(4, 1fr); }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .two-col { grid-template-columns: 1.2fr 1fr; }
+      .reputation-banner { flex-direction: row; align-items: center; }
+      .contact-box { grid-template-columns: 1.3fr 1fr; align-items: center; padding: 44px 40px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#" class="brand">
+        Wilson Overhead Garage Door &amp; Services, LLC
+        <small>Ballston Spa, NY</small>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#reviews">Reputation</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="tel:+15188797582" class="btn btn-accent">Call (518) 879-7582</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <div class="pill">★ 4.9 Rating (148 Google Reviews) · Ballston Spa, NY</div>
+          <h1>Affordable Garage Door Sales, Repair &amp; Service in Ballston Spa, NY</h1>
+          <p>Ranked #1 in Ballston Spa with 148 five-star-caliber Google reviews. Led by Nick Wilson, Wilson Overhead Garage Door &amp; Services, LLC delivers prompt, honest repairs and installations 7 days a week.</p>
+          <div class="cta-row">
+            <a href="tel:+15188797582" class="btn btn-accent">Call (518) 879-7582</a>
+            <a href="mailto:nawilson61@gmail.com?subject=Service%20Estimate%20Request" class="btn btn-outline-light">Request a Quote</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-strip" aria-label="Key business highlights">
+      <div class="container">
+        <div class="stats-grid">
+          
+        <div class="stat">
+          <div class="stat-val">4.9 ★ (148 Reviews)</div>
+          <div class="stat-lbl">Google Rating</div>
+        </div>
+
+        <div class="stat">
+          <div class="stat-val">#1 in Ballston Spa</div>
+          <div class="stat-lbl">Local Reputation</div>
+        </div>
+
+        <div class="stat">
+          <div class="stat-val">Open 7 Days</div>
+          <div class="stat-lbl">Weekdays &amp; Weekends</div>
+        </div>
+
+        <div class="stat">
+          <div class="stat-val">Call Nick</div>
+          <div class="stat-lbl">(518) 879-7582</div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <span class="eyebrow">Our Services</span>
+        <h2>Professional Garage Doors Services</h2>
+        <p class="lead">Residential garage door sales, opener troubleshooting, and fast repairs in Ballston Spa, Saratoga County, and Glens Falls. Call (518) 879-7582.</p>
+        <div class="grid-3">
+          
+        <div class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <h3>Garage Door Repairs</h3>
+          <p>Prompt, honest diagnosis and repair for stuck doors, broken springs, and alignment issues.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <h3>Affordable Garage Door Sales</h3>
+          <p>Quality new residential garage doors sold and installed cleanly at fair local pricing.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <h3>Opener Diagnostics &amp; Service</h3>
+          <p>Reliable troubleshooting and adjustments for malfunctioning garage door openers.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <h3>Weekend &amp; Cold-Weather Calls</h3>
+          <p>Available 7 days a week — including weekends and freezing New York winter days.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <h3>Door Replacements</h3>
+          <p>Full removal of old worn doors and precision installation of new overhead doors.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <h3>Straightforward Local Service</h3>
+          <p>No upsells or pressure — just honest recommendations from a trusted local technician.</p>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="about">
+      <div class="container">
+        <div class="two-col">
+          <div class="about-copy">
+            <span class="eyebrow">About Us</span>
+            <h2>Ballston Spa's Top-Rated Local Garage Door Specialist</h2>
+            <p>Owned by Nick Wilson, Wilson Overhead Garage Door &amp; Services, LLC has earned a 4.9-star rating across 148 Google reviews from homeowners across Ballston Spa, Saratoga, and the Glens Falls area.</p>
+            <p>Whether you need a quick adjustment on a cold Friday afternoon, a Sunday morning repair, or an affordable new garage door installed right, you deal directly with a responsive local pro.</p>
+          </div>
+          <div class="area-box">
+            <h3>Service Area &amp; Hours</h3>
+            <div class="tags">
+              <span class="tag">Ballston Spa</span><span class="tag">Saratoga Springs</span><span class="tag">Saratoga County</span><span class="tag">Glens Falls</span><span class="tag">Capital Region NY</span>
+            </div>
+            <div class="hours-line">
+              <strong>Location:</strong> Ballston Spa, NY<br />
+              <strong>Hours:</strong> Mon–Fri: 7:00 AM – 9:00 PM · Sat–Sun: 11:00 AM – 5:00 PM
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="reviews">
+      <div class="container">
+        <div class="reputation-banner">
+          <div>
+            <span class="eyebrow">Verified Google Reputation</span>
+            <h2>Rated 4.9 ★ Across 148 Google Reviews</h2>
+            <p class="lead" style="margin-bottom:0;">Rated 4.9 ★ across 148 Google reviews (#1 of 23 garage door companies in Ballston Spa). Homeowners repeatedly praise Nick's promptness, fairness, and honest recommendations.</p>
+          </div>
+          <div style="flex-shrink:0;">
+            <a href="tel:+15188797582" class="btn btn-accent">Call (518) 879-7582</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <div>
+            <h2>Ready to Get Started?</h2>
+            <p>Call or email Wilson Overhead Garage Door &amp; Services, LLC today for a straightforward quote and dependable local service in Ballston Spa, NY.</p>
+          </div>
+          <div class="contact-details">
+            <div>Phone: <a href="tel:+15188797582">(518) 879-7582</a></div>
+            <div>Email: <a href="mailto:nawilson61@gmail.com">nawilson61@gmail.com</a></div>
+            <div>Hours: Mon–Fri: 7:00 AM – 9:00 PM · Sat–Sun: 11:00 AM – 5:00 PM</div>
+            <div style="margin-top:8px;">
+              <a href="tel:+15188797582" class="btn btn-accent">Call Now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div>Wilson Overhead Garage Door &amp; Services, LLC · Ballston Spa, NY · (518) 879-7582</div>
+      <div class="demo-disclaimer">Demo prepared by EC Digital Studio — not the official site of Wilson Overhead Garage Door &amp; Services, LLC</div>
+    </div>
+  </footer>
+</body>
+</html>
