@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fischer's Home Softwash LLC | Mentor, OH</title>
+  <style>
+    :root {
+      --accent: #0369a1;
+      --accent-dark: #0c4a6e;
+      --tint: #f0f8ff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --white: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--white);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .preview-bar {
+      background: #0f172a;
+      color: #e2e8f0;
+      text-align: center;
+      font-size: 13px;
+      padding: 8px 16px;
+    }
+    .preview-bar strong { color: #ffffff; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .brand span { display: block; font-size: 12px; font-weight: 500; color: var(--muted); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .btn-primary { background: var(--accent); color: #ffffff; }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-outline { background: transparent; color: var(--accent); border: 1.5px solid var(--accent); }
+    .btn-outline:hover { background: var(--tint); }
+    .hero {
+      background: linear-gradient(135deg, var(--accent-dark) 0%, var(--accent) 100%);
+      color: #ffffff;
+      padding: 64px 20px 56px;
+    }
+    .hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.25fr 0.9fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .pill {
+      display: inline-block;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.28);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: clamp(30px, 4.2vw, 46px);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      margin-bottom: 16px;
+    }
+    .hero p {
+      font-size: 17px;
+      color: rgba(255,255,255,0.9);
+      margin-bottom: 24px;
+      max-width: 580px;
+    }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn-white { background: #ffffff; color: var(--accent-dark); }
+    .btn-white:hover { background: #f1f5f9; }
+    .btn-ghost { background: rgba(255,255,255,0.14); color: #ffffff; border: 1.5px solid rgba(255,255,255,0.45); }
+    .hero-card {
+      background: #ffffff;
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.22);
+    }
+    .rating-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .stars { color: #f59e0b; font-size: 20px; letter-spacing: 2px; }
+    .rating-text { font-weight: 800; font-size: 16px; }
+    .rating-sub { font-size: 13px; color: var(--muted); display: block; font-weight: 500; }
+    .check-list { list-style: none; display: grid; gap: 10px; font-size: 14px; color: var(--ink); }
+    .check-list li::before {
+      content: "✓";
+      color: var(--accent);
+      font-weight: 900;
+      margin-right: 8px;
+    }
+    section { padding: 56px 20px; }
+    .container { max-width: 1120px; margin: 0 auto; }
+    .section-kicker {
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-size: clamp(24px, 3vw, 34px);
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    .section-sub { color: var(--muted); max-width: 660px; margin-bottom: 32px; }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 2px 10px rgba(15,23,42,0.04);
+    }
+    .card h3 { font-size: 18px; margin-bottom: 8px; color: var(--ink); }
+    .card p { font-size: 15px; color: var(--muted); }
+    .tint-section { background: var(--tint); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .info-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      display: grid;
+      gap: 14px;
+    }
+    .info-row strong { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .info-row a, .info-row span { font-size: 16px; font-weight: 700; color: var(--ink); text-decoration: none; }
+    form {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      display: grid;
+      gap: 14px;
+    }
+    label { font-size: 13px; font-weight: 700; color: var(--ink); display: block; margin-bottom: 4px; }
+    input, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font: inherit;
+      font-size: 14px;
+    }
+    textarea { min-height: 92px; resize: vertical; }
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 36px 20px;
+      font-size: 14px;
+    }
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    @media (max-width: 820px) {
+      .hero-inner, .grid-4, .two-col { grid-template-columns: 1fr; }
+      .hero { padding: 40px 18px 36px; }
+      .nav-actions .btn-outline { display: none; }
+      .brand { font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-bar">Website Preview for <strong>Fischer's Home Softwash LLC</strong> — Prepared by EC Digital Studio</div>
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="#">Fischer's Home Softwash LLC<span>Mentor, OH • Soft Washing &amp; Pressure Washing</span></a>
+      <div class="nav-actions">
+        <a class="btn btn-outline" href="#quote">Free Estimate</a>
+        <a class="btn btn-primary" href="tel:+14404632218">Call (440) 463-2218</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="pill">5.0★ Rated • 55 Google Reviews • Owner-Operated</div>
+        <h1>Safe Soft Washing &amp; Pressure Washing Across Northeast Ohio</h1>
+        <p>Owned and operated by Adam, Fischer's Home Softwash LLC proudly serves homeowners throughout Mentor and Northeast Ohio. Using low-pressure soft wash detergents for delicate siding and high-pressure surface cleaning for concrete, we restore curb appeal safely and thoroughly.</p>
+        <div class="hero-cta">
+          <a class="btn btn-white" href="tel:+14404632218">Call (440) 463-2218</a>
+          <a class="btn btn-ghost" href="#quote">Request a Free Quote</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="rating-row">
+          <div class="stars">★★★★★</div>
+          <div>
+            <div class="rating-text">5.0 out of 5 Stars</div>
+            <span class="rating-sub">Based on 55 verified Google reviews</span>
+          </div>
+        </div>
+        <ul class="check-list">
+          <li>Perfect 5.0★ rating across 55 Google reviews</li><li>Owner-operated by Adam with direct communication</li><li>Safe low-pressure soft washing protects siding</li><li>Ranked Top 5 pressure washing company in Mentor</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="container">
+      <div class="section-kicker">What We Do</div>
+      <h2 class="section-title">Services in Mentor, Lake County &amp; Northeast Ohio</h2>
+      <p class="section-sub">Quality workmanship, straightforward pricing, and dependable local service tailored to your property.</p>
+      <div class="grid-4">
+      <div class="card">
+        <h3>Low-Pressure House Washing</h3>
+        <p>Industry-safe sodium-based soft wash detergents that remove algae, mildew, and grime without harming siding.</p>
+      </div>
+      <div class="card">
+        <h3>Concrete &amp; Driveway Washing</h3>
+        <p>High-pressure surface cleaning to lift deep dirt, stains, and organic buildup while helping prevent cracking.</p>
+      </div>
+      <div class="card">
+        <h3>Fence &amp; Deck Cleaning</h3>
+        <p>Gentle restoration for wood and vinyl fences, patios, and outdoor living spaces.</p>
+      </div>
+      <div class="card">
+        <h3>Exterior Maintenance Washes</h3>
+        <p>Full exterior refresh packages tailored to Northeast Ohio homes and seasonal buildup.</p>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="quote" class="tint-section">
+    <div class="container two-col">
+      <div>
+        <div class="section-kicker">Get In Touch</div>
+        <h2 class="section-title">Request Your Free Estimate</h2>
+        <p class="section-sub">Call directly or send a quick message and we'll follow up promptly to discuss your project.</p>
+        <div class="info-box">
+          <div class="info-row"><strong>Phone</strong><a href="tel:+14404632218">(440) 463-2218</a></div>
+          <div class="info-row"><strong>Email</strong><a href="mailto:fischerssoftwash@gmail.com">fischerssoftwash@gmail.com</a></div>
+          <div class="info-row"><strong>Service Area</strong><span>Mentor, Lake County &amp; Northeast Ohio</span></div>
+          <div class="info-row"><strong>Hours</strong><span>Open 7 Days • Free Estimates</span></div>
+        </div>
+      </div>
+      <form onsubmit="event.preventDefault(); alert('Preview form — ready to connect to fischerssoftwash@gmail.com on launch.');">
+        <div><label for="name">Your Name</label><input id="name" type="text" placeholder="Jane Doe" required /></div>
+        <div><label for="phone">Phone Number</label><input id="phone" type="tel" placeholder="(440) 463-2218" required /></div>
+        <div><label for="details">How Can We Help?</label><textarea id="details" placeholder="Tell us about your project in Mentor..."></textarea></div>
+        <button class="btn btn-primary" type="submit">Request Free Quote</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div><strong>Fischer's Home Softwash LLC</strong> • Serving Mentor, Lake County &amp; Northeast Ohio</div>
+      <div>© 2026 Fischer's Home Softwash LLC. All Rights Reserved.</div>
+    </div>
+  </footer>
+</body>
+</html>
